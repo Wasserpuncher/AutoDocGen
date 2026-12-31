@@ -29,8 +29,11 @@ class DocumentationGenerator:
         if not os.path.exists(output_dir):
             os.makedirs(output_dir)
         for doc in self.docs:
-            file_name = os.path.basename(doc['file']).replace('.py', '.html')
-            with open(os.path.join(output_dir, file_name), 'w') as file:
+            relative = os.path.relpath(doc['file'], self.project_path)
+            file_name = os.path.splitext(relative)[0] + '.html'
+            output_path = os.path.join(output_dir, file_name)
+            os.makedirs(os.path.dirname(output_path), exist_ok=True)
+            with open(output_path, 'w') as file:
                 file.write(f"<h1>Documentation for {doc['file']}</h1>")
                 file.write(f"<pre>{doc['rendered']}</pre>")
 
